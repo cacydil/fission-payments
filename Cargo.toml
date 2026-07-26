@@ -1,0 +1,31 @@
+[package]
+name = "fission-payments"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Generic payment provider facade for Fission apps."
+repository = "https://github.com/cacydil/fission-payments"
+homepage = "https://fission.rs"
+documentation = "https://docs.rs/fission-payments"
+keywords = ["fission", "payments", "desktop", "mobile"]
+categories = ["gui"]
+
+[features]
+default = ["fake"]
+apple-pay-ios = []
+google-pay-android = []
+stripe-native = []
+stripe-web = ["dep:getrandom"]
+fake = []
+fission-ui = ["dep:fission"]
+
+[dependencies]
+async-trait = "0.1"
+fission = { version = "0.7.0", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+getrandom = { version = "0.3", optional = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"

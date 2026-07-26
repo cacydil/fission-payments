@@ -1,0 +1,22 @@
+name = "fission-payments-stripe"
+
+[android]
+repositories = ["google", "mavenCentral"]
+gradle_dependencies = [
+    "implementation(\"androidx.activity:activity:1.9.3\")",
+    "implementation(\"com.stripe:stripe-android:23.11.0\")",
+]
+source_dirs = ["../fission-payments/native/android/src/main/java"]
+permissions = ["android.permission.INTERNET"]
+manifest_application_entries = [
+    "<meta-data android:name=\"com.google.android.gms.wallet.api.enabled\" android:value=\"true\" />",
+    "<activity android:name=\"rs.fission.payments.stripe.StripePaymentSheetActivity\" android:exported=\"false\" />",
+]
+
+[ios]
+source_dirs = ["../fission-payments/native/ios/Sources/FissionPaymentsStripe"]
+
+[[ios.swift_packages]]
+url = "https://github.com/stripe/stripe-ios-spm"
+product = "StripePaymentSheet"
+from = "24.0.0"
